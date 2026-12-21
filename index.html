@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover trending products, Amazon deals, and exciting discounts at Trend Deals.">
+  <title>Trend Deals | Best Online Deals</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #222;
+    }
+
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffb84d;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #ddd;
+      margin-bottom: 25px;
+    }
+
+    .hero a {
+      background: #ffad33;
+      color: #171717;
+      padding: 13px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 40px 6%;
+    }
+
+    .section-title {
+      font-size: 27px;
+      margin-bottom: 25px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .categories span {
+      background: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      border: 1px solid #ddd;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .product img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .product h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .deal {
+      color: #e66a17;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      background: #ffad33;
+      color: #171717;
+      padding: 12px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .disclosure {
+      padding: 20px 6%;
+      font-size: 13px;
+      color: #555;
+      background: white;
+      text-align: center;
+    }
+
+    footer {
+      background: #171717;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">TREND DEALS</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#deals">Deals</a>
+      <a href="#categories">Categories</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Discover Amazing Deals!</h1>
+    <p>Find trending products and shop smarter every day.</p>
+    <a href="#deals">Explore Deals</a>
+  </section>
+
+  <main class="container">
+
+    <h2 class="section-title" id="categories">
+      Shop By Category
+    </h2>
+
+    <div class="categories">
+      <span>Electronics</span>
+      <span>Home & Kitchen</span>
+      <span>Fitness</span>
+      <span>Fashion</span>
+      <span>Accessories</span>
+    </div>
+
+    <h2 class="section-title" id="deals">
+      Today's Best Deals
+    </h2>
+
+    <div class="products">
+
+      <div class="product">
+        <img src="https://placehold.co/300x200?text=Product+1"
+             alt="Product 1">
+        <h3>Trending Product 1</h3>
+        <p class="deal">Amazing Deal</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+
+      <div class="product">
+        <img src="https://placehold.co/300x200?text=Product+2"
+             alt="Product 2">
+        <h3>Trending Product 2</h3>
+        <p class="deal">Special Offer</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+
+      <div class="product">
+        <img src="https://placehold.co/300x200?text=Product+3"
+             alt="Product 3">
+        <h3>Trending Product 3</h3>
+        <p class="deal">Hot Deal</p>
+        <a href="#" class="shop-btn">Shop Now</a>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="disclosure">
+    As an Amazon Associate, I earn from qualifying purchases.
+    Prices and availability may change.
+  </div>
+
+  <footer>
+    <p>© 2026 Trend Deals. All rights reserved.</p>
+    <p>Discover Deals. Shop Smarter.</p>
+  </footer>
+
+</body>
+</html>
