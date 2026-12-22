@@ -1,244 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Discover trending products, Amazon deals, and exciting discounts at Trend Deals.">
-  <title>Trend Deals | Best Online Deals</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trend Deals – Best Amazon Deals, Offers & Discounts in India</title>
+<meta name="description" content="Discover the latest Amazon deals, trending products and exciting discounts at Trend Deals. Explore shopping guides, compare products and shop smarter online.">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f6f8;
-      color: #222;
-    }
+header {
+  background: #171717;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
 
-    header {
-      background: #171717;
-      color: white;
-      padding: 22px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffb84d;
+}
 
-    .logo {
-      font-size: 26px;
-      font-weight: bold;
-      color: #ffb84d;
-    }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 14px;
-    }
+nav a:hover {
+  color: #ffb84d;
+}
 
-    .hero {
-      background: #222;
-      color: white;
-      text-align: center;
-      padding: 65px 20px;
-    }
+.hero {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
 
-    .hero h1 {
-      font-size: 36px;
-      margin-bottom: 15px;
-    }
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
 
-    .hero p {
-      color: #ddd;
-      margin-bottom: 25px;
-    }
+.hero p {
+  color: #ddd;
+  margin-bottom: 25px;
+}
 
-    .hero a {
-      background: #ffad33;
-      color: #171717;
-      padding: 13px 25px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.hero a {
+  background: #ffad33;
+  color: #171717;
+  padding: 13px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    .container {
-      padding: 40px 6%;
-    }
+.container {
+  padding: 40px 6%;
+}
 
-    .section-title {
-      font-size: 27px;
-      margin-bottom: 25px;
-    }
+.section-title {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
 
-    .categories {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
+.categories {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
 
-    .categories span {
-      background: white;
-      padding: 12px 20px;
-      border-radius: 25px;
-      border: 1px solid #ddd;
-    }
+.categories span {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
 
-    .product {
-      background: white;
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-    }
+.product {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
 
-    .product img {
-      width: 100%;
-      height: 190px;
-      object-fit: contain;
-      margin-bottom: 15px;
-    }
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
 
-    .product h3 {
-      font-size: 17px;
-      margin-bottom: 12px;
-    }
+.product h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
 
-    .deal {
-      color: #e66a17;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
+.deal {
+  color: #e66a17;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
 
-    .shop-btn {
-      display: inline-block;
-      background: #ffad33;
-      color: #171717;
-      padding: 12px 25px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+.shop-btn {
+  display: inline-block;
+  background: #ffad33;
+  color: #171717;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-    .disclosure {
-      padding: 20px 6%;
-      font-size: 13px;
-      color: #555;
-      background: white;
-      text-align: center;
-    }
+.shop-btn:hover {
+  background: #f39a18;
+}
 
-    footer {
-      background: #171717;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      font-size: 14px;
-    }
+/* BLOG SECTION */
+.blog {
+  background: #fff;
+  padding: 40px 6%;
+}
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
 
-      nav a {
-        margin: 0 7px;
-      }
+.blog-card {
+  background: #f5f6f8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
 
-      .hero h1 {
-        font-size: 28px;
-      }
-    }
-  </style>
+.blog-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 20px;
+}
+
+.blog-content h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.blog-content p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.read-more {
+  color: #d97706;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.blog-article {
+  margin-top: 30px;
+  padding: 22px;
+  background: #f5f6f8;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.blog-article h3 {
+  margin-bottom: 10px;
+}
+
+.blog-article p {
+  margin-bottom: 15px;
+}
+
+.disclosure {
+  padding: 20px 6%;
+  font-size: 13px;
+  color: #555;
+  background: white;
+  text-align: center;
+}
+
+footer {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+}
+
+footer p {
+  margin: 6px;
+}
+
+@media (max-width: 600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">TREND DEALS</div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#deals">Deals</a>
-      <a href="#categories">Categories</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">TREND DEALS</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#deals">Deals</a>
+    <a href="#categories">Categories</a>
+    <a href="#blog">Blog</a>
+  </nav>
+</header>
 
-  <section class="hero">
-    <h1>Discover Amazing Deals!</h1>
-    <p>Find trending products and shop smarter every day.</p>
-    <a href="#deals">Explore Deals</a>
-  </section>
+<section class="hero">
+  <h1>Discover Amazing Deals!</h1>
+  <p>Find trending products and shop smarter every day.</p>
+  <a href="#deals">Explore Deals</a>
+</section>
 
-  <main class="container">
+<main class="container">
 
-    <h2 class="section-title" id="categories">
-      Shop By Category
-    </h2>
+<h2 class="section-title" id="categories">Shop By Category</h2>
 
-    <div class="categories">
-      <span>Electronics</span>
-      <span>Home & Kitchen</span>
-      <span>Fitness</span>
-      <span>Fashion</span>
-      <span>Accessories</span>
-    </div>
+<div class="categories">
+  <span>Electronics</span>
+  <span>Home &amp; Kitchen</span>
+  <span>Fitness</span>
+  <span>Fashion</span>
+  <span>Beauty</span>
+  <span>Accessories</span>
+</div>
 
-    <h2 class="section-title" id="deals">
-      Today's Best Deals
-    </h2>
+<h2 class="section-title" id="deals">Today's Best Deals</h2>
 
-    <div class="products">
+<div class="products">
 
-      <div class="product">
-        <img src="https://placehold.co/300x200?text=Product+1"
-             alt="Product 1">
-        <h3>Trending Product 1</h3>
-        <p class="deal">Amazing Deal</p>
-        <a href="#" class="shop-btn">Shop Now</a>
-      </div>
+<!-- PRODUCT 1 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/61-gZFhk9BL._AC_AIweblab1392912,T4_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+alt="GRECIILOOKS Men's Formal Shirt">
+<h3>GRECIILOOKS Men's Formal Button Down Shirt</h3>
+<p class="deal">65% OFF | ₹699</p>
+<a href="https://www.amazon.in/dp/B0F9T1747X?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
 
-      <div class="product">
-        <img src="https://placehold.co/300x200?text=Product+2"
-             alt="Product 2">
-        <h3>Trending Product 2</h3>
-        <p class="deal">Special Offer</p>
-        <a href="#" class="shop-btn">Shop Now</a>
-      </div>
+<!-- PRODUCT 2 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51DGcy8eBCL._SL1080_.jpg"
+alt="Pigeon Amaze Plus Electric Kettle">
+<h3>Pigeon Amaze Plus Electric Kettle – 1.5 L</h3>
+<p class="deal">62% OFF | ₹479</p>
+<a href="https://www.amazon.in/dp/B07WMS7TWB?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
 
-      <div class="product">
-        <img src="https://placehold.co/300x200?text=Product+3"
-             alt="Product 3">
-        <h3>Trending Product 3</h3>
-        <p class="deal">Hot Deal</p>
-        <a href="#" class="shop-btn">Shop Now</a>
-      </div>
+<!-- PRODUCT 3 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61texBxRimL.jpg"
+alt="BSB HOME Sherpa Blanket">
+<h3>BSB HOME Polyester Micromink Sherpa Blanket</h3>
+<p class="deal">76% OFF | ₹968</p>
+<a href="https://www.amazon.in/dp/B0BC5RYXZ2?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
 
-    </div>
-  </main>
+<!-- PRODUCT 4 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kwP+os19L._SL1500_.jpg"
+alt="Ultimate Gym Accessories Combo">
+<h3>Ultimate Gym Accessories Combo Set</h3>
+<p class="deal">56% OFF | ₹698</p>
+<a href="https://www.amazon.in/dp/B0CXT2HY96?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
 
-  <div class="disclosure">
-    As an Amazon Associate, I earn from qualifying purchases.
-    Prices and availability may change.
-  </div>
+<!-- PRODUCT 5 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51JkyI01PKL._SL1000_.jpg"
+alt="Vaseline Deep Moisture Body Lotion">
+<h3>Vaseline Deep Moisture Body Lotion – 600 ml</h3>
+<p class="deal">51% OFF | ₹419</p>
+<a href="https://www.amazon.in/dp/B08M4T5FJG?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
 
-  <footer>
-    <p>© 2026 Trend Deals. All rights reserved.</p>
-    <p>Discover Deals. Shop Smarter.</p>
-  </footer>
+<!-- PRODUCT 6 -->
+<div class="product">
+<img src="https://scontent.fixc4-1.fna.fbcdn.net/v/t39.30808-6/915632259_122115442827522984_6454776813248722256_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx1254x1254&amp;ctp=s1254x1254&amp;_nc_cat=100&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=833d8c&amp;_nc_ohc=0lEsgME4CpMQ7kNvwFaaD84&amp;_nc_oc=AdpK2fBIWdNXN6WmlII6ZI9CF3vxM8IUy5Cgb6TGlY0t8HMOnjOBJNfXdTVSsfbxI8E1rFl5MABP5CMXXYUGW71M&amp;_nc_zt=23&amp;_nc_ht=scontent.fixc4-1.fna&amp;_nc_gid=VRRDLhw0-RW6guw7nAHXIA&amp;_nc_ss=7b3a8&amp;oh=00_AQX0wjeYbsqxBy4g4OuMzhF8qJSYpUcLZ2Kcpg3VqEWVwQ&amp;oe=6B302350"
+alt="XTRIM Wrist Support">
+<h3>XTRIM Wrist Support for Men &amp; Women</h3>
+<p class="deal">86% OFF | ₹95</p>
+<a href="https://www.amazon.in/dp/B0CMCSQNTD?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
+
+<!-- PRODUCT 7 -->
+<div class="product">
+<img src="https://m.media-amazon.com/images/I/418F6OXfuBL._AC_AIweblab1392912,T4_FMavif_SF768.0,768.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+alt="Winter Woolen Knit Beanie Cap Combo">
+<h3>Winter Woolen Beanie Cap, Neck Muffler &amp; Gloves Combo</h3>
+<p class="deal">71% OFF | ₹288</p>
+<a href="https://www.amazon.in/dp/B0G2697WM4?tag=technolog0adf-21"
+class="shop-btn" target="_blank" rel="nofollow sponsored noopener">Shop Now</a>
+</div>
+
+</div>
+</main>
+
+<!-- BLOG SECTION -->
+<section class="blog" id="blog">
+
+<h2 class="section-title">Latest Shopping Guides &amp; Blogs</h2>
+
+<div class="blog-grid">
+
+<div class="blog-card">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700"
+alt="Online shopping">
+<div class="blog-content">
+<h3>How to Find the Best Online Deals in India</h3>
+<p>Learn useful ways to compare products, check discounts and shop smarter online.</p>
+<a class="read-more" href="#article1">Read More →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=700"
+alt="Electric kettle">
+<div class="blog-content">
+<h3>How to Choose the Right Electric Kettle</h3>
+<p>Explore important features such as capacity, material and automatic shut-off.</p>
+<a class="read-more" href="#article2">Read More →</a>
+</div>
+</div>
+
+<div class="blog-card">
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700"
+alt="Gym workout equipment">
+<div class="blog-content">
+<h3>Essential Gym Accessories for Beginners</h3>
+<p>Discover useful workout accessories that can support your home fitness routine.</p>
+<a class="read-more" href="#article3">Read More →</a>
+</div>
+</div>
+
+</div>
+
+<div class="blog-article" id="article1">
+<h3>How to Find the Best Online Deals in India</h3>
+<p>Before purchasing a product, compare its price across listings and check the product specifications. Read customer reviews, look at seller information and check the return policy. A large discount does not always mean the best value. Choose products based on your needs, quality and budget.</p>
+</div>
+
+<div class="blog-article" id="article2">
+<h3>How to Choose the Right Electric Kettle</h3>
+<p>Consider the kettle's capacity, wattage, body material and safety features. An automatic shut-off feature can be useful when water reaches boiling point. Also check the handle, lid, cleaning instructions and warranty before making a purchase.</p>
+</div>
+
+<div class="blog-article" id="article3">
+<h3>Essential Gym Accessories for Beginners</h3>
+<p>Beginners can consider practical accessories such as a gym bag, workout gloves, shaker bottle and grip trainer. Choose equipment that suits your workout routine and fits comfortably. Always follow safe exercise techniques and the manufacturer's instructions.</p>
+</div>
+
+</section>
+
+<div class="disclosure">
+As an Amazon Associate, I earn from qualifying purchases.
+Prices and availability may change.
+</div>
+
+<footer>
+<p>© 2026 Trend Deals. All rights reserved.</p>
+<p>Discover Deals. Shop Smarter.</p>
+</footer>
 
 </body>
 </html>
