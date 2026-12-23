@@ -1,1 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover trending products, Amazon deals, and exciting discounts at Trend Deals. Browse fashion, home, fitness and everyday shopping offers.">
+  <meta name="theme-color" content="#10131f">
+  <title>Trend Deals | Best Online Deals</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,sans-serif;background:#f5f6f8;color:#222;line-height:1.55}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}
+    :root{--orange:#ffad33;--dark:#171717;--muted:#666;--line:#e4e4e4}
+    .container{width:min(1160px,calc(100% - 40px));margin:0 auto}
+    .topbar{background:#222;color:#ddd;border-bottom:1px solid #333}
+    .topbar-inner{min-height:34px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:.08em}
+    header{position:sticky;top:0;z-index:10;background:#171717;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:23px;color:var(--orange)}
+    .brand-mark{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff}
+    .navlinks{display:flex;gap:23px;color:#fff;font-size:14px;flex-wrap:wrap}
+    .navlinks a:hover,footer a:hover{color:var(--orange)}
+    .social-link{border:1px solid var(--orange);padding:10px 15px;border-radius:6px;font-size:13px;font-weight:700;color:var(--orange)}
+    .social-link:hover{background:var(--orange);color:#171717}
+    .hero{background:#222;color:#fff;text-align:center;padding:65px 20px}
+    .hero-grid{display:block}
+    .eyebrow{display:inline-block;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:12px auto 15px;max-width:760px;letter-spacing:-.8px}
+    h1 em{font-style:normal;color:var(--orange)}
+    .hero-copy{color:#ddd;max-width:650px;margin:0 auto;font-size:16px}
+    .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:25px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:6px;padding:12px 20px;font-weight:800;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--orange);color:#171717}
+    .btn-primary:hover{background:#ffbf5c;transform:translateY(-2px)}
+    .btn-secondary{color:#fff;border:1px solid #777;background:transparent}
+    .btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+    .hero-art{display:none}.trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:25px;color:#ddd;font-size:12px}
+    .trust-row span:before{content:'✓';color:var(--orange);font-weight:bold;margin-right:6px}
+    .section{padding:42px 0 58px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:23px}
+    .section-kicker{color:#d97706;text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:.12em}
+    h2{margin:6px 0 0;font-size:clamp(25px,3vw,32px);letter-spacing:-.5px}
+    .section-sub{margin:7px 0 0;color:#666;font-size:14px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+    .filter{padding:10px 15px;border-radius:25px;border:1px solid #ddd;color:#333;background:#fff;cursor:pointer;font-size:13px;font-weight:700}
+    .filter.active,.filter:hover{color:#171717;background:var(--orange);border-color:var(--orange)}
+    .search{margin-left:auto;min-width:200px;flex:1;max-width:280px;border:1px solid #ddd;border-radius:25px;padding:10px 15px;color:#222;background:#fff;outline:none}
+    .search:focus{border-color:#e68a16}
+    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .product-card{overflow:hidden;border:1px solid #e8e8e8;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+    .product-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,0,0,.10)}
+    .product-visual{height:205px;position:relative;display:grid;place-items:center;background:#fff;padding:16px;border-bottom:1px solid #eee}
+    .product-photo{width:100%;height:100%;object-fit:contain}
+    .product-symbol{font-size:70px}
+    .deal-badge{position:absolute;top:12px;left:12px;z-index:1;background:#e66a17;color:#fff;padding:6px 10px;border-radius:4px;font-size:11px;font-weight:850}
+    .category-label{position:absolute;right:12px;top:12px;background:#f4f4f4;color:#555;padding:5px 9px;border-radius:4px;font-size:10px;font-weight:700}
+    .product-info{padding:18px;text-align:center}
+    .product-info h3{font-size:16px;line-height:1.4;min-height:45px;margin-bottom:8px;color:#222}
+    .rating{font-size:12px;color:#d97706;margin-bottom:10px}.rating span{color:#777}
+    .price-line{display:flex;justify-content:center;align-items:center;gap:9px;margin:10px 0 15px}
+    .price{font-size:19px;font-weight:850;color:#222}.mrp{font-size:13px;color:#888;text-decoration:line-through}
+    .product-info .btn{width:100%}
+    .notice{font-size:12px;color:#666;margin-top:18px}
+    .why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .why-item{background:#fff;border:1px solid #e8e8e8;border-radius:9px;padding:20px}
+    .why-item strong{color:#222}.why-item p{font-size:13px;color:#666;margin-top:7px}
+    .blog-intro-card{border:1px solid #e8e8e8;border-radius:10px;padding:25px;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+    .blog-intro-card h3{font-size:21px;margin-top:8px}.blog-intro-card p{color:#666;margin:8px 0 0}
+    .blog-read-link{display:inline-flex;margin-top:15px;color:#c66a08;font-weight:850}
+    .empty{grid-column:1/-1;background:#fff;padding:30px;text-align:center;border-radius:9px;color:#666}
+    footer{background:#171717;color:#fff;padding:25px 0;font-size:14px}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .footer-brand{font-weight:850;color:var(--orange);font-size:20px;display:flex;align-items:center}
+    .footer-row a{color:var(--orange)}
+    .disclosure{font-size:12px;color:#bbb;margin-top:18px;padding-top:16px;border-top:1px solid #393939;line-height:1.6}
+    @media(max-width:850px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{padding:12px 0;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center}.why{grid-template-columns:1fr}}
+    @media(max-width:560px){.container{width:min(100% - 28px,1160px)}.product-grid{grid-template-columns:1fr}.product-visual{height:220px}.section{padding:34px 0 45px}.search{max-width:none;margin-left:0;flex-basis:100%}.hero{padding:52px 15px}.hero-actions .btn{width:100%;max-width:280px}.nav{justify-content:center}.navlinks{gap:14px}.social-link{margin-bottom:5px}.footer-row{justify-content:center;text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container topbar-inner">HAND-PICKED FINDS · EVERYDAY SAVINGS · AMAZON DEALS</div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Trend Deals home"><img class="brand-mark" src="https://scontent.fixc4-5.fna.fbcdn.net/v/t39.30808-6/876138629_122102248707522984_2348808301177841212_n.jpg?stp=dst-jpg_tt6&cstp=mx455x454&ctp=s455x454&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=IJJ615MEc24Q7kNvwFW6q-a&_nc_oc=Adpy57AJM8WoxeLCgdEQU7L_IJLPRk8qE85F5iVH5f6Cf7JFcxrmtahtxS_W7j_-EqhwClJ523_qQrTwd8rc4RYx&_nc_zt=23&_nc_ht=scontent.fixc4-5.fna&_nc_gid=8TLakOHC6BPw8ID0zrl6ig&_nc_ss=7b3a8&oh=00_AQVvgGq7tuPcW5N6h4Wvfp_oihvp9Wr9S0U7mYGUEKfHaw&oe=6B2EFFD3" alt="Trend Deals logo"><span>Trend <span>Deals</span></span></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#deals">Latest Deals</a>
+        <a href="#why-us">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="#footer">Disclosure</a>
+      </nav>
+      <a class="social-link" href="https://www.facebook.com/profile.php?id=61595689521880" target="_blank" rel="noopener noreferrer">Follow on Facebook ↗</a>
+    </div>
+  </header>
 
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✦ Your everyday deal destination</div>
+          <h1>Smart finds.<br><em>Better deals.</em></h1>
+          <p class="hero-copy">Explore useful picks across fashion, home, fitness and everyday essentials. We bring selected Amazon offers together so you can discover your next smart buy.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#deals">Explore deals <span>→</span></a>
+            <a class="btn btn-secondary" href="https://www.facebook.com/profile.php?id=61595689521880" target="_blank" rel="noopener noreferrer">Visit our Facebook</a>
+          </div>
+          <div class="trust-row"><span>Curated product picks</span><span>Easy Amazon shopping</span><span>Fresh offers to explore</span></div>
+        </div>
+        <div class="hero-art" aria-label="Trend Deals special offers graphic">
+          <div class="float-tag one">✨ Smart <span>shopping</span></div>
+          <div class="deal-orb"><div><small>FIND YOUR</small><strong>DEAL</strong><small>OF THE DAY</small></div></div>
+          <div class="float-tag two">🛍️ Discover more</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">The deal collection</div><h2>Explore our latest picks</h2><p class="section-sub">Tap a category or search for a product you need.</p></div>
+        </div>
+        <div class="toolbar" role="group" aria-label="Filter products by category">
+          <button class="filter active" data-filter="All">All deals</button>
+          <button class="filter" data-filter="Fashion">Fashion</button>
+          <button class="filter" data-filter="Home & Kitchen">Home & Kitchen</button>
+          <button class="filter" data-filter="Fitness">Fitness</button>
+          <button class="filter" data-filter="Beauty">Beauty</button>
+          <button class="filter" data-filter="Accessories">Accessories</button>
+          <input class="search" id="search" type="search" placeholder="Search deals..." aria-label="Search deals">
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <p class="notice">Prices, availability and discounts may change on Amazon. Please check the latest details on the product page before purchasing.</p>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head"><div><div class="section-kicker">Why Trend Deals</div><h2>Shopping made simpler</h2><p class="section-sub">A clean place to browse selected products and offers.</p></div></div>
+        <div class="why">
+          <div class="why-item"><strong>✦ Selected finds</strong><p>Browse a focused collection of products across everyday categories.</p></div>
+          <div class="why-item"><strong>↗ Shop with confidence</strong><p>Each Shop Now button takes you to the corresponding Amazon product page.</p></div>
+          <div class="why-item"><strong>♡ Helpful discovery</strong><p>Use category filters and search to find products more easily.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">Trend Deals shopping guide</div><h2>Latest from the blog</h2><p class="section-sub">Product comparisons and practical tips to help you shop smarter.</p></div>
+        </div>
+        <div class="blog-intro-card">
+          <div class="section-kicker">Buying guide · 2026</div>
+          <h3>Best Air Fryer in India 2026 – Top 3 Models Compared</h3>
+          <p>Compare Philips 4.2L, Milton 5L and Cookwell 5L air fryers, explore their listed features and read the buying guide before choosing a model.</p>
+          <a class="blog-read-link" href="blog.html">Read the full guide →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand"><img class="brand-mark" src="https://scontent.fixc4-5.fna.fbcdn.net/v/t39.30808-6/876138629_122102248707522984_2348808301177841212_n.jpg?stp=dst-jpg_tt6&cstp=mx455x454&ctp=s455x454&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=IJJ615MEc24Q7kNvwFW6q-a&_nc_oc=Adpy57AJM8WoxeLCgdEQU7L_IJLPRk8qE85F5iVH5f6Cf7JFcxrmtahtxS_W7j_-EqhwClJ523_qQrTwd8rc4RYx&_nc_zt=23&_nc_ht=scontent.fixc4-5.fna&_nc_gid=8TLakOHC6BPw8ID0zrl6ig&_nc_ss=7b3a8&oh=00_AQVvgGq7tuPcW5N6h4Wvfp_oihvp9Wr9S0U7mYGUEKfHaw&oe=6B2EFFD3" alt="Trend Deals logo" style="vertical-align:middle;margin-right:9px;width:34px;height:34px"> Trend <span>Deals</span></div>
+        <div>© <span id="year"></span> Trend Deals. All rights reserved.</div>
+        <a href="https://www.facebook.com/profile.php?id=61595689521880" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+      </div>
+      <p class="disclosure"><strong>Affiliate disclosure:</strong> Trend Deals participates in the Amazon Associates program. As an Amazon Associate, we earn from qualifying purchases. This means we may receive a small commission when you buy through qualifying links, at no additional cost to you. Product prices, offers, availability and ratings are controlled by Amazon and may change without notice.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        name: "GRECILOOKS Men's Formal Shirt – White & Black",
+        category: "Fashion", discount: "65% OFF", price: "₹699", mrp: "₹1,999",
+        rating: "3.9", reviews: "1,388 ratings", icon: "👔",
+        image: "https://m.media-amazon.com/images/P/B0F9T1747X.01._SCLZZZZZZZ_SX500_.jpg",
+        url: "https://www.amazon.in/dp/B0F9T1747X?pd_rd_i=B0F9T1747X&pd_rd_w=aF7wk&content-id=amzn1.sym.cebd979a-4e06-4bc9-ba7d-b9887a34ed18&pf_rd_p=cebd979a-4e06-4bc9-ba7d-b9887a34ed18&pf_rd_r=DWQWY2J0PZGP0SRAATGK&pd_rd_wg=zB7gY&pd_rd_r=51802955-2130-41b7-b7ad-9326529fef98&aref=vcs3ISxspo&sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM&th=1&ascsubtag=srctok-7145dfb54379f9d0&btn_type=ss&btn_ref=srctok-7145dfb54379f9d0&psc=1&linkCode=ll2&tag=technolog0adf-21&linkId=b80eb6ebc650a030d865178df533d277&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Pigeon Amaze Plus Electric Kettle – 1.5 L",
+        category: "Home & Kitchen", discount: "62% OFF", price: "₹479", mrp: "₹1,245",
+        rating: "4.0", reviews: "181,957 ratings", icon: "🫖",
+        image: "https://m.media-amazon.com/images/P/B07WMS7TWB.01._SCLZZZZZZZ_SX500_.jpg",
+        url: "https://www.amazon.in/dp/B07WMS7TWB?social_share=cm_sw_r_apan_dp_GGB9ZS5JN2990K0830GS&th=1&fbclid=IwY2xjawWWGUJleHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfgwUaSIxj3njtcwnOshIwiyB-cVTW-zGuTQQ2zVKDBkXHQzKdifzXC1MPf_A_aem_nKVKeypRHR8uc03IEO1gYw&ascsubtag=srctok-43e440920d0b6023&btn_type=ss&btn_ref=srctok-43e440920d0b6023&linkCode=ll2&tag=technolog0adf-21&linkId=7998cd57c2ad312efa9807ca7accbc20&ref_=as_li_ss_tl"
+      },
+      {
+        name: "BSB HOME Polyester Micromink Sherpa Blanket – Blue & Grey, Single (150 × 228 cm)",
+        category: "Home & Kitchen", discount: "76% OFF", price: "₹968", mrp: "₹3,999",
+        rating: "4.2", reviews: "3,619 ratings", icon: "🛏️",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61texBxRimL.jpg",
+        url: "https://www.amazon.in/BSB-HOME-Polyester-Sherpa-Blanket/dp/B0BC5RYXZ2?_encoding=UTF8&pd_rd_r=5b27be98-be2d-4a51-bf4e-6071cd2cb468&pd_rd_w=ufrsc&pf_rd_p=16a24a54-a075-4267-a90d-56a0f07ae2d2&pf_rd_r=1EANCJE8CJMJQGVVTXC8&pd_rd_i=B0BC5RYXZ2&pd_rd_wg=D3DNY&content-id=amzn1.sym.16a24a54-a075-4267-a90d-56a0f07ae2d2&th=1&fbclid=IwY2xjawWWGbZleHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfyONSAIJ81xUuo2yR2R6tQzWNdgY73XgK_1fOJjw5EIHbt9oGB3prqSl7x6g_aem_6tYgu9Xa3C8D1xZdlzCncg&ascsubtag=srctok-1d1398439d012332&btn_type=ss&btn_ref=srctok-1d1398439d012332&linkCode=ll2&tag=technolog0adf-21&linkId=1714d22c7cb46943ea49edab8cf9edb8&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Ultimate Gym Accessories Combo Set for Men and Women",
+        category: "Fitness", discount: "56% OFF", price: "₹698", mrp: "₹1,599",
+        rating: "4.0", reviews: "Rating shown in supplied product screenshot", icon: "🏋️",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71kwP+os19L._SL1500_.jpg",
+        url: "https://www.amazon.in/dp/B0CXT2HY96?ie=UTF8&sp_csd=d2lkZ2V0TmFtZT1zcF9waG9uZV9kZXRhaWw&aref=jwkjyuJBGt&sp_cr=ZAZ&th=1&fbclid=IwY2xjawWWGlhleHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf0sR7ggo_8MkCD-NPNkGh06rVk90h-41ZnCjaLp5Zmk3cW8vtqRvO1splC7s_aem_uKEJhStjrkdHux-8tQgKuQ&ascsubtag=srctok-617fef5ea1c7f376&btn_type=ss&btn_ref=srctok-617fef5ea1c7f376&linkCode=ll2&tag=technolog0adf-21&linkId=634cef54b8f450133b52100d9a2f5b66&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Vaseline Intensive Care Deep Moisture Body Lotion – 600 ml",
+        category: "Beauty", discount: "51% OFF", price: "₹419", mrp: "",
+        rating: "4.4", reviews: "Rating shown in supplied product screenshot", icon: "🧴",
+        image: "https://m.media-amazon.com/images/P/B08M4T5FJG.01._SCLZZZZZZZ_SX500_.jpg",
+        url: "https://www.amazon.in/Vaseline-Intensive-Restore-Lasting-Moisturisation/dp/B08M4T5FJG?dib=eyJ2IjoiMSJ9.e2vOfRzxEBUVJIKaMNcIFHGVz2Ka9fl_GosSL5nF-mDHIcHMDRTyWnCc5_rxb4RPKkfVkBgM1vvwfTVQxYD2vdYMm9v-rqIRGHopmb9Qa1048a8bLuTJjsQlQcqht5brT31DEhkKAus3A5c0_SqtvJnydVo7QrsnxXRdBirpJ7k3vsQaI50SlgEdfSdzGOEChZWoGEdaCB3YcvMNcYVqfFKZsOYCXE1WTQWlG78v52k.8GNUvEi3KtYk_7wKHqob8S4HfLQ--VYDCpuIUNvuvRU&dib_tag=se&qid=1796699100&sr=8-1&srs=27360345031&th=1&fbclid=IwY2xjawWWGfVleHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf4oCTch06AGXqP8F3wnqYcy7I4pm3nquedpRpNd8Vdgn63JQBwlGLkMVgLF4_aem_BrpYABGQh2H3MJbHNDmwdA&ascsubtag=srctok-451ef0159f53e728&btn_type=ss&btn_ref=srctok-451ef0159f53e728&linkCode=ll2&tag=technolog0adf-21&linkId=9d789bc7a2cee44beb1e83b6bed57247&ref_=as_li_ss_tl"
+      },
+      {
+        name: "XTRIM Wrist Support – Black & Grey",
+        category: "Fitness", discount: "86% OFF", price: "₹95", mrp: "",
+        rating: "4.2", reviews: "Rating shown in supplied product screenshot", icon: "💪",
+        image: "https://m.media-amazon.com/images/P/B0CMCSQNTD.01._SCLZZZZZZZ_SX500_.jpg",
+        url: "https://www.amazon.in/XTRIM-Support-Accessories-Bandage-Relaxation/dp/B0CMCSQNTD?content-id=amzn1.sym.514a9627-f1c6-4db5-99fa-0a23db8ece07%3Aamzn1.sym.514a9627-f1c6-4db5-99fa-0a23db8ece07&crid=1CO5HOUC9GK6T&cv_ct_cx=best%2Bproduct%2Bunder%2B100&keywords=best%2Bproduct%2Bunder%2B100&pd_rd_i=B0CMCSQNTD&pd_rd_r=99e46cbe-7ebc-4ae7-b52b-952ace5e151c&pd_rd_w=ptlId&pd_rd_wg=yyE5T&pf_rd_p=514a9627-f1c6-4db5-99fa-0a23db8ece07&pf_rd_r=ENMXND6BXPFF4F78K63D&qid=1795737912&refinements=p_n_pct-off-with-tax%3A27060457031&rnid=2665398031&sprefix=best%2Bproduct%2Bunder%2B100%2Caps%2C334&sr=1-2-f6e3112a-45cd-40d5-8ded-cd10e788a0b8-spons&aref=qlEiRWStpf&sp_csd=d2lkZ2V0TmFtZT1zcF9waG9uZV9zZWFyY2hfdGhlbWF0aWM&th=1&fbclid=IwY2xjawWWFwxleHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEff323BuHqIOVlx7Z98DUXmUYbUizOfww97Dln8tJ53pGkyoHTidfU7ux3rL0_aem_e9DUOZtei06kIZN7AN-o6w&ascsubtag=srctok-5dde77cb6b638de4&btn_type=ss&btn_ref=srctok-5dde77cb6b638de4&linkCode=ll2&tag=technolog0adf-21&linkId=b59c4f68f4d4b19103cb879340335eea&ref_=as_li_ss_tl"
+      },
+      {
+        name: "LAVISHABLE Winter Combo Set",
+        category: "Accessories", discount: "71% OFF", price: "₹288", mrp: "",
+        rating: "3.1", reviews: "Rating shown in supplied product screenshot", icon: "🧣",
+        image: "https://m.media-amazon.com/images/P/B0G2697WM4.01._SCLZZZZZZZ_SX500_.jpg",
+        url: "https://www.amazon.in/dp/B0G2697WM4?ie=UTF8&sp_csd=d2lkZ2V0TmFtZT1zcF9waG9uZV9kZXRhaWw&aref=sTd0Ss1Oqg&sp_cr=ZAZ&th=1&fbclid=IwY2xjawWWFu5leHRuA2FlbQIxMABwZG9mAWJyaWQRMXNXSGU0bVBScmx3QXBKZ0NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfyONSAIJ81xUuo2yR2R6tQzWNdgY73XgK_1fOJjw5EIHbt9oGB3prqSl7x6g_aem_6tYgu9Xa3C8D1xZdlzCncg&ascsubtag=srctok-26376e7d23bb6691&btn_type=ss&btn_ref=srctok-26376e7d23bb6691&linkCode=ll2&tag=technolog0adf-21&linkId=152a9c2c9e7cb4afc6f0365566f7dd32&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Philips Air Fryer NA120/00 – 4.2L",
+        category: "Home & Kitchen", discount: "FEATURED", price: "Check Amazon", mrp: "",
+        rating: "See Amazon listing", reviews: "4.2L · RapidAir technology", icon: "🍟",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51CM1SXLDIL._SL1000_.jpg",
+        url: "https://www.amazon.in/PHILIPS-Fryer-NA120-00-Technology/dp/B0D14BB5XY?crid=2JMKJGDL94OEI&dib=eyJ2IjoiMSJ9.aBjx_d28FX9GM019fM57MRkh-vRRvZvlygIQpNaFcxI4ha6QsP0t-fZIlP9tc8-ZRs2CKzXMd3KE_r-1mjMRZGXym-EE1iRYTOGYoO5BW9PDZPkRxt3nP93tH0TrpGS39lhZ6uDJOiy4ri2IToGi8D6L5w3Rqui3J_z6DvOzAIa682e4hUkl59SbN8ePUe6oVyfUNxcNt4NGmU8KduersmLZNndySp4J09hFSRQvMqY8.xizsXHf8VYb06PJ2h098eCLTI6moixy-NSOJdQ6J0rs&dib_tag=se&keywords=best%2BAir%2BFryer&qid=1798009315&sprefix=best%2BAir%2BFryer%2Caps%2C424&sr=8-3&th=1&linkCode=ll2&tag=technolog0adf-21&linkId=f4bf789df0bc03c801edc6334f248753&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Milton Rapid Air Fryer – 5L Digital Touch",
+        category: "Home & Kitchen", discount: "FEATURED", price: "Check Amazon", mrp: "",
+        rating: "See Amazon listing", reviews: "5L · 8 preset programmes", icon: "🍟",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/614NiEsDHgL._SL1500_.jpg",
+        url: "https://www.amazon.in/dp/B0DNQYFNF6?ie=UTF8&pd_rd_plhdr=t&aref=mihdmm6JY8&th=1&linkCode=ll2&tag=technolog0adf-21&linkId=7f44b1bee73a92171c83d24d3f713474&ref_=as_li_ss_tl"
+      },
+      {
+        name: "Cookwell Air Fryer – 5L with See-Through Window",
+        category: "Home & Kitchen", discount: "FEATURED", price: "Check Amazon", mrp: "",
+        rating: "See Amazon listing", reviews: "5L · Viewing window", icon: "🍟",
+        image: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/716Z-TgDrtL._SL1500_.jpg",
+        url: "https://www.amazon.in/dp/B0DGXFZXFG?ie=UTF8&pd_rd_plhdr=t&aref=QM9x4MFgiZ&th=1&linkCode=ll2&tag=technolog0adf-21&linkId=8a4c46d14c143d152b542c3ec80b4fd1&ref_=as_li_ss_tl"
+      }
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const search = document.getElementById("search");
+    let activeFilter = "All";
+
+    function renderProducts() {
+      const term = search.value.trim().toLowerCase();
+      const visible = products.filter(product => {
+        const matchesCategory = activeFilter === "All" ||
+          (activeFilter === "Accessories" ? product.category === "Accessories" : product.category === activeFilter);
+        const matchesSearch = (product.name + " " + product.category).toLowerCase().includes(term);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty">No matching deals found. Try another search or category.</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map(product => `
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="deal-badge">${product.discount}</span>
+            <span class="category-label">${product.category}</span>
+            ${product.image ? `<img class="product-photo" src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="product-symbol" aria-hidden="true" style="display:none">${product.icon}</span>` : `<span class="product-symbol" aria-hidden="true">${product.icon}</span>`}
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <div class="rating">★ ${product.rating} <span>${product.reviews}</span></div>
+            <div class="price-line"><span class="price">${product.price}</span>${product.mrp ? `<span class="mrp">${product.mrp}</span>` : ""}</div>
+            <a class="btn btn-primary" href="${product.url}" target="_blank" rel="sponsored nofollow noopener noreferrer">Shop on Amazon ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderProducts();
+      });
+    });
+    search.addEventListener("input", renderProducts);
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
