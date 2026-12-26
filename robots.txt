@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://trend-deals.diveshz09876.workers.dev/sitemap.xml
+Sitemap: https://trend-deals.td-hub.workers.dev/sitemap.xml
