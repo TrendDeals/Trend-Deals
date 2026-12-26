@@ -1,18 +1,8 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<script src="chrome-extension://hoklmmgfnpapgjgcpechhaamimifchmp/frame_ant/frame_ant.js"/>
-<url>
-<loc>https://trend-deals.diveshz09876.workers.dev/</loc>
-</url>
-<url>
-<loc>https://trend-deals.diveshz09876.workers.dev/Blog</loc>
-</url>
-<url>
-<loc>https://trend-deals.diveshz09876.workers.dev/air-fryer-buying-guide</loc>
-</url>
-<url>
-<loc>https://trend-deals.diveshz09876.workers.dev/neckband-earphones-india</loc>
-</url>
-<url>
-<loc>https://trend-deals.diveshz09876.workers.dev/privacy-policy</loc>
-</url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://trend-deals.td-hub.workers.dev/</loc></url>
+  <url><loc>https://trend-deals.td-hub.workers.dev/Blog</loc></url>
+  <url><loc>https://trend-deals.td-hub.workers.dev/air-fryer-buying-guide</loc></url>
+  <url><loc>https://trend-deals.td-hub.workers.dev/neckband-earphones-india</loc></url>
+  <url><loc>https://trend-deals.td-hub.workers.dev/privacy-policy</loc></url>
 </urlset>
